@@ -1,0 +1,18 @@
+.fact {
+  display: grid;
+  gap: var(--space-1);
+}
+.fact dt {
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono-label);
+  text-transform: uppercase;
+}
+.fact dd {
+  margin: 0;
+  font-size: var(--fs-small);
+}
+.fact .fact__value {
+  font-family: var(--font-serif);
+  font-size: var(--fs-h3);
+  line-height: var(--lh-h3);
+}

@@ -1,2 +1,5 @@
 @import "./tokens.css";
 @import "./base.css";
+@import "./components/section-label.css";
+@import "./components/text-cta.css";
+@import "./components/fact.css";

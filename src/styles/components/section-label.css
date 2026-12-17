@@ -1,0 +1,7 @@
+.section-label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono-label);
+  line-height: var(--lh-mono);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+}

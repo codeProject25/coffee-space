@@ -1,0 +1,13 @@
+.text-cta {
+  font-weight: 500;
+  color: var(--text-link);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  transition: color var(--dur-ui);
+}
+.text-cta::before {
+  content: "▸ ";
+}
+.text-cta:hover {
+  color: var(--text-link-hover);
+}
