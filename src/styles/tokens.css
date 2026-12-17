@@ -1,0 +1,128 @@
+/* Coffee Space — design tokens
+   Generated from Figma variables & styles (file "Coffee Space", 16 Dec 2026).
+   Names follow Figma: Primitives → Semantic. Use SEMANTIC tokens in components. */
+
+:root {
+  /* ---------- Primitives (raw palette) ---------- */
+  --color-green-700: #1f4a1a;
+  --color-green-500: #2e7824;
+  --color-green-100: #e4eedf;
+  --color-coffee-900: #2b2118;
+  --color-coffee-600: #6b4a33;
+  --color-coffee-300: #d3a269;
+  --color-coffee-200: #e3c08f;
+  --color-neutral-50: #f2ede4;
+  --color-neutral-300: #bbbaae;
+  --color-neutral-400: #a49e92;
+  --color-olive-900: #2c301d;
+
+  /* ---------- Semantic ---------- */
+  --bg-page: var(--color-neutral-50);
+  --bg-subtle: var(--color-green-100);
+  --bg-section-green: var(--color-green-700); /* Pastry, Offer */
+  --bg-section-dark: var(--color-coffee-900); /* Menu, Footer */
+
+  --text-primary: var(--color-olive-900);
+  --text-on-dark: var(--color-neutral-50);
+  --text-link: var(--color-green-500);
+  --text-link-hover: var(--color-green-700);
+
+  --action-primary: var(--color-green-500);
+  --action-primary-hover: var(--color-green-700);
+  --action-on-primary: var(--color-neutral-50);
+
+  --accent-caramel: var(--color-coffee-300); /* labels & button on dark brown */
+  --accent-caramel-hover: var(--color-coffee-200);
+  --accent-caramel-on-green: var(--color-coffee-200); /* text on green sections (AA 5.9:1) */
+  --accent-roast: var(--color-coffee-600); /* mono labels on light */
+
+  --border-default: var(--color-neutral-300);
+  --border-on-dark: rgb(242 237 228 / 0.2);
+  --border-focus: var(--color-green-500);
+  --decor-stone: var(--color-neutral-400); /* decoration only, never text */
+
+  /* ---------- Typography ---------- */
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Manrope", system-ui, sans-serif;
+  --font-mono: "Courier Prime", "Courier New", monospace;
+
+  /* mobile-first sizes (Mobile/* styles) */
+  --fs-display: 48px;
+  --fs-h1: 40px;
+  --fs-h2: 32px;
+  --fs-h3: 24px;
+  --fs-body-lg: 18px;
+  --fs-body: 16px;
+  --fs-small: 14px;
+  --fs-mono-label: 13px;
+  --fs-mono-body: 14px;
+  --fs-wordmark: clamp(76px, 15vw, 250px);
+
+  --lh-display: 1;
+  --lh-h1: 1.05;
+  --lh-h2: 1.1;
+  --lh-h3: 1.2;
+  --lh-body: 1.6;
+  --lh-small: 1.5;
+  --lh-mono: 1.4;
+
+  --ls-heading: -1px;
+  --ls-mono: 2px;
+
+  /* ---------- Spacing (Dimensions collection) ---------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+  --space-32: 128px;
+
+  --radius-none: 0;
+  --radius-xs: 2px;
+  --radius-full: 999px;
+
+  /* ---------- Layout ---------- */
+  --margin: 20px; /* layout/margin-mobile */
+  --gutter: 16px;
+  --columns: 4;
+  --content-max: 1344px;
+
+  /* ---------- Effects ---------- */
+  --shadow-object: 0 40px 60px -20px rgb(44 48 29 / 0.18);
+  --shadow-overlay: 0 12px 32px rgb(44 48 29 / 0.12);
+
+  /* ---------- Motion ---------- */
+  --ease-stage: cubic-bezier(0.42, 0, 0.58, 1); /* ease-in-out */
+  --dur-stage: 800ms;
+  --dur-ui: 200ms;
+}
+
+/* Tablet — Grid/Tablet 768 */
+@media (min-width: 48em) {
+  :root {
+    --margin: 32px;
+    --gutter: 16px;
+    --columns: 8;
+  }
+}
+
+/* Desktop — Grid/Desktop 1440 + Desktop/* text styles */
+@media (min-width: 64em) {
+  :root {
+    --margin: 48px;
+    --gutter: 24px;
+    --columns: 12;
+
+    --fs-display: 88px;
+    --fs-h1: 64px;
+    --fs-h2: 48px;
+    --fs-h3: 28px;
+    --fs-body-lg: 20px;
+    --fs-mono-body: 16px;
+  }
+}
