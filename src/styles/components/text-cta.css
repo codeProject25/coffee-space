@@ -1,12 +1,17 @@
 .text-cta {
-  font-weight: 500;
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono-label);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
   color: var(--text-link);
   text-decoration: underline;
   text-underline-offset: 6px;
   transition: color var(--dur-ui);
 }
 .text-cta::before {
-  content: "▸ ";
+  content: "▸";
+  display: inline-block;
+  margin-right: 0.5em;
 }
 .text-cta:hover {
   color: var(--text-link-hover);

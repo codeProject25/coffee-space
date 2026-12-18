@@ -12,7 +12,29 @@
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <header class="site-header"></header>
+    <header class="site-header">
+      <a class="site-header__logo" href="#main">Coffee Space</a>
+
+      <nav id="main-nav" class="site-header__nav" aria-label="Main">
+        <ul>
+          <li><a href="#story">Story</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#pastry">Pastry</a></li>
+          <li><a href="#visit">Visit</a></li>
+        </ul>
+      </nav>
+
+      <a class="text-cta site-header__cta" href="#offer">Visit us</a>
+
+      <button
+        class="site-header__toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="main-nav"
+      >
+        Menu
+      </button>
+    </header>
 
     <main id="main">
       <section id="hero" class="hero" aria-labelledby="hero-title">
