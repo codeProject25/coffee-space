@@ -6,3 +6,5 @@
 @import "./sections/hero.css";
 @import "./components/header.css";
 @import "./sections/story.css";
+@import "./themes.css";
+@import "./sections/menu.css";

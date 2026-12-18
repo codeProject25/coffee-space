@@ -1,0 +1,8 @@
+.section--dark {
+  background: var(--bg-section-dark);
+  color: var(--text-on-dark);
+  --text-primary: var(--text-on-dark);
+  --border-default: var(--border-on-dark);
+  --text-link: var(--accent-caramel);
+  --text-link-hover: var(--accent-caramel-hover);
+}

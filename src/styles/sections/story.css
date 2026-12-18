@@ -38,14 +38,10 @@
   line-height: 1;
 }
 
-.story__number dt,
-.story__counter {
+.story__number dt {
   font-family: var(--font-mono);
   font-size: var(--fs-mono-label);
   letter-spacing: var(--ls-mono);
-}
-
-.story__number dt {
   text-transform: uppercase;
   color: var(--accent-roast);
 }
@@ -58,8 +54,7 @@
     min-height: 100vh;
     align-items: start;
   }
-  .story .section-label,
-  .story__counter {
+  .story .section-label {
     grid-column: 1 / -1;
   }
   .story__text {
