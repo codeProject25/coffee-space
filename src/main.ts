@@ -8,3 +8,7 @@ import "@fontsource/manrope/500.css";
 import "@fontsource/manrope/600.css";
 import "@fontsource/courier-prime/400.css";
 import "./styles/main.css";
+
+import { initMobileMenu } from "./modules/mobile-menu";
+
+initMobileMenu();
