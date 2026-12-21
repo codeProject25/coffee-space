@@ -11,6 +11,8 @@ import "./styles/main.css";
 
 import { initMobileMenu } from "./modules/mobile-menu";
 import { initOfferForm } from "./modules/offer-form";
+import { initStage } from "./modules/stage";
 
 initMobileMenu();
 initOfferForm();
+initStage();
