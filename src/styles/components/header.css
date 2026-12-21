@@ -88,6 +88,7 @@
   }
   .site-header.is-menu-open {
     background: var(--bg-section-dark);
+    --border-focus: var(--accent-caramel);
   }
   .site-header.is-menu-open .site-header__logo {
     color: var(--text-on-dark);

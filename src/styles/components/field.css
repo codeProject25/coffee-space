@@ -27,7 +27,7 @@
 
 .field__input::placeholder {
   color: inherit;
-  opacity: 0.6;
+  opacity: 0.75;
 }
 
 .checkbox {
