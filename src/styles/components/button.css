@@ -1,0 +1,33 @@
+/* Figma: Button / Primary (Default, Hover, Focus, Disabled) */
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  width: 100%;
+  min-height: 64px;
+  padding-inline: 28px;
+  border: 0;
+  border-radius: var(--radius-none);
+  background: var(--accent-caramel);
+  color: var(--color-coffee-900);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--dur-ui);
+}
+
+.button::after {
+  content: "→";
+}
+
+.button:hover {
+  background: var(--accent-caramel-hover);
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

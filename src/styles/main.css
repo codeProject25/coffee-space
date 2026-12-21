@@ -1,11 +1,19 @@
 @import "./tokens.css";
 @import "./base.css";
+@import "./themes.css";
+
 @import "./components/section-label.css";
 @import "./components/text-cta.css";
 @import "./components/fact.css";
-@import "./sections/hero.css";
 @import "./components/header.css";
+@import "./components/button.css";
+@import "./components/field.css";
+
+@import "./sections/hero.css";
 @import "./sections/story.css";
-@import "./themes.css";
 @import "./sections/menu.css";
 @import "./sections/pastry.css";
+@import "./sections/space.css";
+@import "./sections/reviews.css";
+@import "./sections/visit.css";
+@import "./sections/offer.css";

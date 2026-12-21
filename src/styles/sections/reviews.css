@@ -1,0 +1,65 @@
+.reviews {
+  display: grid;
+  gap: var(--space-8);
+  padding: var(--space-16) var(--margin);
+}
+
+/* Hairline above the section (Figma: Reviews top line) */
+.reviews::before {
+  content: "";
+  grid-column: 1 / -1;
+  margin-top: calc(-1 * var(--space-16));
+  margin-bottom: var(--space-8);
+  border-top: 1px solid var(--border-default);
+}
+
+.review {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  margin: 0;
+}
+
+.review__quote {
+  flex: 1;
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--fs-h3);
+  font-weight: 500;
+  line-height: var(--lh-h3);
+}
+
+.review__author {
+  display: grid;
+  gap: var(--space-2);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--border-default);
+}
+
+.review__name {
+  font-family: var(--font-serif);
+  font-size: var(--fs-h3);
+  font-weight: 500;
+  line-height: var(--lh-h3);
+}
+
+.review__source {
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono-label);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--accent-roast);
+}
+
+@media (min-width: 64em) {
+  .reviews {
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: var(--space-12);
+  }
+  .reviews .section-label {
+    grid-column: 1 / -1;
+  }
+  .review__quote {
+    min-height: 200px;
+  }
+}
