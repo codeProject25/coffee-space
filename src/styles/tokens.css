@@ -67,7 +67,7 @@
   --lh-mono: 1.4;
 
   --ls-heading: -1px;
-  --ls-mono: 2px;
+  --ls-mono: 0.02em;
 
   /* ---------- Spacing (Dimensions collection) ---------- */
   --space-1: 4px;
