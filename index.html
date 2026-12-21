@@ -38,7 +38,7 @@
 
     <main id="main">
       <section id="hero" class="hero" aria-labelledby="hero-title">
-        <p class="section-label">01 — Bean</p>
+        <p class="section-label"><span class="section-label__stage">01 — Bean</span></p>
         <h1 id="hero-title">Slow coffee for a fast city.</h1>
         <p class="hero__intro">
           Specialty coffee and minimalist pastry. Lisbon spirit, urban pace.
@@ -63,7 +63,10 @@
         <p class="hero__wordmark" aria-hidden="true">Coffee Space</p>
       </section>
       <section id="story" class="story" aria-labelledby="story-title">
-        <p class="section-label">02 — Ground · Our story</p>
+        <div class="section-label section-label--bar">
+          <span class="section-label__stage">02 — Ground</span>
+          <span>Our story</span>
+        </div>
 
         <div class="story__text">
           <h2 id="story-title">A small bar with Lisbon light.</h2>
@@ -99,7 +102,9 @@
         </dl>
       </section>
       <section id="menu" class="menu section--dark" aria-labelledby="menu-title">
-        <p class="section-label">03 — Espresso · Menu</p>
+        <div class="section-label section-label--bar">
+          <span class="section-label__stage">03 — Espresso</span>
+        </div>
         <h2 id="menu-title">The menu</h2>
 
         <div class="menu__group menu__group--coffee">
@@ -161,8 +166,48 @@
 
         <a class="text-cta menu__cta" href="#visit">Full menu</a>
       </section>
-      <section id="pastry" aria-labelledby="pastry-title">
-        <h2 id="pastry-title">Pastry</h2>
+      <section id="pastry" class="pastry section--green" aria-labelledby="pastry-title">
+  <div class="section-label section-label--bar">
+    <span class="section-label__stage">04 — Milk</span>
+    <span>Pastry</span>
+  </div>
+
+  <div class="pastry__text">
+    <h2 id="pastry-title">Baked at 6 AM.</h2>
+    <p class="pastry__intro">
+      Minimal recipes, Portuguese butter, nothing extra. When the tray is empty, it is empty.
+    </p>
+  </div>
+
+  <img class="pastry__object" src="images/stage-04-milk.webp" alt="" width="460" height="460" loading="lazy" />
+
+  <div class="pastry__aside">
+    <dl class="pastry__facts">
+      <div class="pastry__fact"><dt>Baked daily</dt><dd>6 AM</dd></div>
+      <div class="pastry__fact"><dt>Butter</dt><dd>Portuguese</dd></div>
+      <div class="pastry__fact"><dt>Sugar</dt><dd>Less</dd></div>
+    </dl>
+    <a class="text-cta" href="#visit">See all pastry</a>
+  </div>
+
+  <article class="pastry-card">
+    <img class="pastry-card__img" src="images/pastry-nata.webp" alt="Pastel de nata with cinnamon on a plate" width="660" height="340" loading="lazy" />
+    <div class="pastry-card__head">
+      <h3 class="pastry-card__name">Pastel de nata</h3>
+      <p class="pastry-card__price">€1.80</p>
+    </div>
+    <p class="pastry-card__note">Custard · cinnamon</p>
+  </article>
+
+  <article class="pastry-card">
+    <img class="pastry-card__img" src="images/pastry-croissant.webp" alt="Butter croissant and cardamom bun" width="660" height="340" loading="lazy" />
+    <div class="pastry-card__head">
+      <h3 class="pastry-card__name">Croissant &amp; bun</h3>
+      <p class="pastry-card__price">€2.40</p>
+    </div>
+    <p class="pastry-card__note">Butter · cardamom</p>
+  </article>
+</section>
       </section>
       <section id="space" aria-labelledby="space-title">
         <h2 id="space-title">The space</h2>

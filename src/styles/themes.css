@@ -6,3 +6,21 @@
   --text-link: var(--accent-caramel);
   --text-link-hover: var(--accent-caramel-hover);
 }
+
+.section--dark .section-label__stage {
+  color: var(--accent-caramel);
+}
+
+.section--green {
+  background: var(--bg-section-green);
+  color: var(--text-on-dark);
+  --text-primary: var(--text-on-dark);
+  --border-default: var(--border-on-dark);
+  --text-link: var(--accent-caramel-on-green);
+  --text-link-hover: var(--text-on-dark);
+  --border-focus: var(--accent-caramel-on-green);
+}
+
+.section--green .section-label__stage {
+  color: var(--accent-caramel-on-green);
+}

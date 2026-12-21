@@ -5,3 +5,21 @@
   letter-spacing: var(--ls-mono);
   text-transform: uppercase;
 }
+
+.section-label__stage {
+  color: var(--accent-roast);
+}
+
+.section-label__stage::before {
+  content: "•";
+  margin-right: 0.5em;
+}
+
+/* Full-width row with hairline (Figma: Section label) */
+.section-label--bar {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--border-default);
+}
