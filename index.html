@@ -38,7 +38,46 @@
     </header>
 
     <main id="main">
-      <section id="hero" class="hero" aria-labelledby="hero-title">
+      <div class="stage" data-stage="1" aria-hidden="true">
+        <div class="stage__object">
+          <img
+            class="stage__img is-active"
+            src="images/stage-01-bean.webp"
+            alt=""
+            width="600"
+            height="600"
+          />
+          <img
+            class="stage__img"
+            src="images/stage-02-ground.webp"
+            alt=""
+            width="600"
+            height="600"
+          />
+          <img
+            class="stage__img"
+            src="images/stage-03-espresso.webp"
+            alt=""
+            width="600"
+            height="600"
+          />
+          <img class="stage__img" src="images/stage-04-milk.webp" alt="" width="600" height="600" />
+          <img
+            class="stage__img"
+            src="images/stage-05-cappuccino.webp"
+            alt=""
+            width="600"
+            height="600"
+          />
+        </div>
+        <p class="stage__progress">
+          <span class="stage__label"
+            ><span class="stage__count">01</span> / 05 · <span class="stage__name">Bean</span></span
+          >
+          <span class="stage__track"><span class="stage__fill"></span></span>
+        </p>
+      </div>
+      <section id="hero" data-stage="1" class="hero" aria-labelledby="hero-title">
         <p class="section-label"><span class="section-label__stage">01 — Bean</span></p>
         <h1 id="hero-title">Slow coffee for a fast city.</h1>
         <p class="hero__intro">
@@ -63,7 +102,7 @@
         <p class="hero__scroll" aria-hidden="true">Scroll to brew ↓</p>
         <p class="hero__wordmark" aria-hidden="true">Coffee Space</p>
       </section>
-      <section id="story" class="story" aria-labelledby="story-title">
+      <section id="story" data-stage="2" class="story" aria-labelledby="story-title">
         <div class="section-label section-label--bar">
           <span class="section-label__stage">02 — Ground</span>
           <span>Our story</span>
@@ -102,7 +141,7 @@
           </div>
         </dl>
       </section>
-      <section id="menu" class="menu section--dark" aria-labelledby="menu-title">
+      <section id="menu" data-stage="3" class="menu section--dark" aria-labelledby="menu-title">
         <div class="section-label section-label--bar">
           <span class="section-label__stage">03 — Espresso</span>
         </div>
@@ -167,7 +206,12 @@
 
         <a class="text-cta menu__cta" href="#visit">Full menu</a>
       </section>
-      <section id="pastry" class="pastry section--green" aria-labelledby="pastry-title">
+      <section
+        id="pastry"
+        data-stage="4"
+        class="pastry section--green"
+        aria-labelledby="pastry-title"
+      >
         <div class="section-label section-label--bar">
           <span class="section-label__stage">04 — Milk</span>
           <span>Pastry</span>
@@ -320,7 +364,7 @@
         </figure>
       </section>
 
-      <section id="visit" class="visit" aria-labelledby="visit-title">
+      <section id="visit" data-stage="5" class="visit" aria-labelledby="visit-title">
         <div class="section-label section-label--bar">
           <span class="section-label__stage">05 — Cappuccino</span>
           <span>Visit us</span>

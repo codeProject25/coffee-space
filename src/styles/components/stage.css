@@ -1,0 +1,134 @@
+/* Sticky cup: one object, five stages (desktop + motion allowed only) */
+.stage {
+  display: none;
+}
+
+@media (min-width: 64em) and (prefers-reduced-motion: no-preference) {
+  .stage {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    transition: opacity var(--dur-stage) var(--ease-stage);
+  }
+
+  .stage.is-hidden {
+    opacity: 0;
+  }
+
+  /* bean and ground photos have a light backdrop: blend it into the page */
+  .stage[data-stage="1"],
+  .stage[data-stage="2"] {
+    mix-blend-mode: multiply;
+  }
+
+  .stage__object {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: min(36vw, 520px);
+    aspect-ratio: 1;
+    translate: -50% -50%;
+  }
+
+  .stage__img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    scale: 0.8;
+    transition:
+      opacity var(--dur-stage) var(--ease-stage),
+      scale var(--dur-stage) var(--ease-stage);
+  }
+
+  .stage__img.is-active {
+    opacity: 1;
+    scale: 1;
+  }
+
+  .stage__img.is-past {
+    scale: 1.15;
+  }
+
+  /* Indicator: vertical, in the right page margin (Figma: Stage indicator) */
+  .stage {
+    --stage-progress: 0.2;
+    --stage-accent: var(--action-primary);
+    --stage-text: var(--text-primary);
+  }
+  .stage[data-stage="2"] {
+    --stage-progress: 0.4;
+  }
+  .stage[data-stage="3"] {
+    --stage-progress: 0.6;
+    --stage-accent: var(--accent-caramel);
+    --stage-text: var(--text-on-dark);
+  }
+  .stage[data-stage="4"] {
+    --stage-progress: 0.8;
+    --stage-accent: var(--accent-caramel-on-green);
+    --stage-text: var(--text-on-dark);
+  }
+  .stage[data-stage="5"] {
+    --stage-progress: 1;
+  }
+
+  .stage__progress {
+    position: absolute;
+    top: 50%;
+    right: calc(var(--margin) / 2);
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    white-space: nowrap;
+    font-family: var(--font-mono);
+    font-size: var(--fs-mono-label);
+    letter-spacing: var(--ls-mono);
+    text-transform: uppercase;
+    color: var(--stage-text);
+    transform: translate(50%, -50%) rotate(-90deg);
+    transition: color var(--dur-stage) var(--ease-stage);
+  }
+
+  .stage__track {
+    position: relative;
+    width: 160px;
+    height: 1px;
+    background: color-mix(in srgb, currentColor 30%, transparent);
+  }
+
+  .stage__fill {
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: calc(var(--stage-progress) * 100%);
+    height: 3px;
+    background: var(--stage-accent);
+    transition:
+      width var(--dur-stage) var(--ease-stage),
+      background-color var(--dur-stage) var(--ease-stage);
+  }
+
+  /* the section images are replaced by the sticky cup */
+  .hero__object,
+  .story__object,
+  .menu__object,
+  .pastry__object,
+  .visit__object {
+    visibility: hidden;
+  }
+
+  /* content that must slide OVER the cup */
+  .pastry-card,
+  .visit__info,
+  .space,
+  .reviews,
+  .offer,
+  .site-footer {
+    position: relative;
+    z-index: 2;
+  }
+}
