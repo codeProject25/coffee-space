@@ -439,9 +439,15 @@
               type="email"
               autocomplete="email"
               placeholder="you@example.com"
+              pattern="[^@\s]+@[^@\s]+\.[^@\s]+"
+              aria-describedby="offer-email-error"
               required
             />
           </div>
+
+          <p class="form-error" id="offer-email-error" hidden>
+            Enter a valid email, like you@example.com
+          </p>
 
           <div class="checkbox">
             <input
@@ -449,6 +455,7 @@
               id="offer-consent"
               name="consent"
               type="checkbox"
+              aria-describedby="offer-consent-error"
               required
             />
             <label class="checkbox__label" for="offer-consent"
@@ -456,9 +463,34 @@
             >
           </div>
 
+          <p class="form-error form-error--checkbox" id="offer-consent-error" hidden>
+            Please accept to get the voucher
+          </p>
+
           <button class="button" type="submit">Get the voucher</button>
           <p class="offer-form__status" role="status" aria-live="polite"></p>
         </form>
+
+        <div class="voucher" hidden>
+          <p class="voucher__label">Voucher</p>
+          <h3 class="voucher__title" tabindex="-1">
+            Your cappuccino<br />is on us<span class="voucher__name"></span>.
+          </h3>
+          <p class="voucher__text">
+            Show this screen at the bar within 30 days. One cappuccino per guest.
+          </p>
+          <dl class="voucher__details">
+            <div class="voucher__row">
+              <dt>Issued</dt>
+              <dd><time class="voucher__date"></time></dd>
+            </div>
+            <div class="voucher__row">
+              <dt>Code</dt>
+              <dd class="voucher__code"></dd>
+            </div>
+          </dl>
+          <button class="text-cta voucher__reset" type="button">Use another email</button>
+        </div>
       </section>
     </main>
 

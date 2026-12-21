@@ -8,6 +8,7 @@
 @import "./components/header.css";
 @import "./components/button.css";
 @import "./components/field.css";
+@import "./components/voucher.css";
 
 @import "./sections/hero.css";
 @import "./sections/story.css";

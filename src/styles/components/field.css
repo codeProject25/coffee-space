@@ -45,3 +45,31 @@
   margin: 4px 0 0;
   accent-color: var(--accent-caramel);
 }
+
+/* Error state (Figma: 08 Offer — State: Error) */
+.field.is-invalid {
+  padding-bottom: calc(var(--space-3) - 1px);
+  border-bottom: 2px solid var(--accent-caramel-on-green);
+}
+
+.form-error {
+  margin-top: calc(-1 * var(--space-6));
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  color: var(--accent-caramel-on-green);
+}
+
+.form-error--checkbox {
+  padding-left: calc(14px + var(--space-3));
+}
+
+.checkbox__input[aria-invalid="true"] {
+  outline: 2px solid var(--accent-caramel-on-green);
+  outline-offset: 2px;
+}
+
+/* Keep autofilled fields transparent instead of browser blue */
+.field__input:-webkit-autofill {
+  -webkit-text-fill-color: var(--text-primary);
+  transition: background-color 600000s 0s;
+}

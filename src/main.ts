@@ -10,5 +10,7 @@ import "@fontsource/courier-prime/400.css";
 import "./styles/main.css";
 
 import { initMobileMenu } from "./modules/mobile-menu";
+import { initOfferForm } from "./modules/offer-form";
 
 initMobileMenu();
+initOfferForm();

@@ -1,0 +1,85 @@
+/* Voucher card (Figma: 08 Offer — State: Success) */
+.voucher {
+  display: grid;
+  gap: var(--space-6);
+  padding: var(--space-8);
+  border: 1px solid var(--accent-caramel-on-green);
+}
+
+.voucher__label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono-label);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+  color: var(--accent-caramel-on-green);
+}
+
+.voucher__label::before {
+  content: "•";
+  margin-right: 0.5em;
+}
+
+.voucher__title {
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+}
+
+.voucher__title:focus {
+  outline: none;
+}
+
+.voucher__text {
+  opacity: 0.85;
+}
+
+.voucher__details {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding-top: var(--space-6);
+  border-top: 1px dashed var(--accent-caramel-on-green);
+}
+
+.voucher__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.voucher__row dt {
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono-label);
+  letter-spacing: var(--ls-mono);
+  text-transform: uppercase;
+}
+
+.voucher__row dd {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--fs-h3);
+  font-weight: 500;
+  line-height: var(--lh-h3);
+}
+
+.voucher__code {
+  color: var(--accent-caramel-on-green);
+}
+
+.voucher__reset {
+  justify-self: start;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: var(--text-primary);
+}
+
+@media (min-width: 64em) {
+  .voucher {
+    grid-column: 8 / 13;
+    justify-self: end;
+    width: 100%;
+    max-width: 512px;
+    padding: var(--space-10);
+  }
+}
