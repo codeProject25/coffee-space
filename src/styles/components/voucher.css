@@ -20,6 +20,7 @@
 }
 
 .voucher__title {
+  overflow-wrap: anywhere; /* a very long name breaks instead of widening the page */
   font-size: var(--fs-h2);
   line-height: var(--lh-h2);
 }

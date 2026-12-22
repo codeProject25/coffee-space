@@ -1,3 +1,5 @@
+import { onceWhen } from "./when-media";
+
 const MEDIA = "(min-width: 64em) and (prefers-reduced-motion: no-preference)";
 
 /** A new section takes over when its top reaches this share of the viewport height. */
@@ -21,8 +23,13 @@ function toneOf([red, green, blue]: Rgb): "dark" | "light" {
 }
 
 export function initSectionBg(): void {
-  if (!window.matchMedia(MEDIA).matches) return;
+  // the colours are read from CSS, so wait for "load": Safari can run scripts before the styles
+  const start = (): void => onceWhen(MEDIA, startSectionBg);
+  if (document.readyState === "complete") start();
+  else window.addEventListener("load", start, { once: true });
+}
 
+function startSectionBg(): void {
   const root = document.documentElement;
   const sections = Array.from(
     document.querySelectorAll<HTMLElement>("main > section, .site-footer"),

@@ -1,3 +1,5 @@
+import { onceWhen } from "./when-media";
+
 const STAGE_NAMES = ["Bean", "Ground", "Espresso", "Milk", "Cappuccino"];
 const PLACEHOLDERS = [
   ".hero__object",
@@ -45,12 +47,20 @@ function loadImage(src: string): HTMLImageElement {
   return image;
 }
 
+const MEDIA = "(min-width: 64em) and (prefers-reduced-motion: no-preference)";
+
 export function initStage(): void {
+  onceWhen(MEDIA, startStage);
+}
+
+function startStage(): void {
+  const media = window.matchMedia(MEDIA);
   const stage = document.querySelector<HTMLElement>(".stage");
   const canvas = stage?.querySelector<HTMLCanvasElement>(".stage__canvas");
   const context = canvas?.getContext("2d");
   if (!stage || !canvas || !context) return;
-  if (getComputedStyle(stage).display === "none") return;
+  // only now CSS may hide the static images: without JS they stay visible
+  document.documentElement.classList.add("has-stage");
 
   const count = stage.querySelector<HTMLElement>(".stage__count");
   const name = stage.querySelector<HTMLElement>(".stage__name");
@@ -140,6 +150,11 @@ export function initStage(): void {
   };
 
   const render = (): void => {
+    // the window got narrow again: the stage is hidden, nothing to draw
+    if (!media.matches) {
+      requestAnimationFrame(render);
+      return;
+    }
     smoothY += (window.scrollY - smoothY) * SMOOTHING;
     const centre = smoothY + window.innerHeight / 2;
     const points = anchorY();

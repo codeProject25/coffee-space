@@ -23,10 +23,29 @@ export function initMobileMenu(): void {
     }
   });
 
+  // Tab walks only through what is visible over the open menu, in the order you see it
+  const keepFocusInMenu = (event: KeyboardEvent): void => {
+    const items = Array.from(header.querySelectorAll<HTMLElement>("a, button")).filter(
+      (item) => item.offsetParent !== null || nav.contains(item),
+    );
+    const order = [...items.filter((item) => !nav.contains(item)), ...nav.querySelectorAll("a")];
+    const current = order.indexOf(document.activeElement as HTMLElement);
+    const step = event.shiftKey ? -1 : 1;
+    event.preventDefault();
+    order[(current + step + order.length) % order.length]?.focus();
+  };
+
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
+    if (toggle.getAttribute("aria-expanded") !== "true") return;
+    if (event.key === "Tab") keepFocusInMenu(event);
+    if (event.key === "Escape") {
       setOpen(false);
       toggle.focus();
     }
+  });
+
+  // on desktop the menu has no toggle, so it must not stay "open"
+  window.matchMedia("(min-width: 64em)").addEventListener("change", (event) => {
+    if (event.matches) setOpen(false);
   });
 }
