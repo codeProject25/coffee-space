@@ -171,7 +171,8 @@
 
 @media (min-width: 64em) {
   .footer__wordmark {
-    grid-template-columns: auto auto 1fr;
+    /* Equal side columns keep the cup in the middle at any width */
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     grid-template-areas:
       "coffee cup notes"
       ". . space";
