@@ -25,11 +25,12 @@
     translate: -50% -50%;
   }
 
-  /* frames are drawn by stage.ts; the soft round mask hides the photo edges */
+  /* frames are cut-out PNG-like WebPs (transparent background), drawn by stage.ts;
+     the soft shadow grounds the cup on whatever colour the page has */
   .stage__canvas {
     width: 100%;
     height: 100%;
-    mask-image: radial-gradient(circle closest-side, #000 72%, transparent 98%);
+    filter: drop-shadow(0 2.5rem 2.5rem rgb(0 0 0 / 0.18));
   }
 
   /* Indicator: vertical, in the right page margin (Figma: Stage indicator) */
@@ -107,7 +108,6 @@
   .visit__info,
   .space,
   .reviews,
-  .offer,
   .site-footer {
     position: relative;
     z-index: 2;

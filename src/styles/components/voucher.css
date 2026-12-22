@@ -76,7 +76,7 @@
 
 @media (min-width: 64em) {
   .voucher {
-    grid-column: 8 / 13;
+    grid-column: 9 / 13;
     justify-self: end;
     width: 100%;
     max-width: 512px;

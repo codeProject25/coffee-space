@@ -1,3 +1,40 @@
+/* Registered as colours, so the browser can animate the variables themselves */
+@property --page-bg-live {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #f2ede4;
+}
+@property --text-primary {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #2c301d;
+}
+@property --border-default {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #bbbaae;
+}
+@property --text-link {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #2e7824;
+}
+@property --accent-roast {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #6b4a33;
+}
+@property --accent-caramel {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #d3a269;
+}
+@property --accent-caramel-on-green {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #e3c08f;
+}
+
 .section--dark {
   background: var(--bg-section-dark);
   color: var(--text-on-dark);
@@ -24,4 +61,77 @@
 
 .section--green .section-label__stage {
   color: var(--accent-caramel-on-green);
+}
+
+/* Desktop: one live background for the whole page (section-bg.ts).
+   Text colours follow the background, not the section, so text is always readable. */
+@media (min-width: 64em) and (prefers-reduced-motion: no-preference) {
+  .has-bg-morph body {
+    background-color: var(--page-bg-live);
+    transition: --page-bg-live var(--dur-tone) var(--ease-stage);
+  }
+
+  /* the header joins the page: same background, only a hairline separates it */
+  .has-bg-morph .site-header {
+    background: var(--page-bg-live);
+    border-bottom: 1px solid var(--border-default);
+  }
+
+  .has-bg-morph .site-header,
+  .has-bg-morph main > section,
+  .has-bg-morph .site-footer {
+    color: var(--text-primary);
+    transition:
+      --text-primary var(--dur-tone-text) var(--ease-stage) var(--delay-tone-text),
+      --text-link var(--dur-tone-text) var(--ease-stage) var(--delay-tone-text),
+      --accent-roast var(--dur-tone-text) var(--ease-stage) var(--delay-tone-text),
+      --accent-caramel var(--dur-tone-text) var(--ease-stage) var(--delay-tone-text),
+      --accent-caramel-on-green var(--dur-tone-text) var(--ease-stage) var(--delay-tone-text),
+      --border-default var(--dur-tone) var(--ease-stage);
+  }
+
+  .has-bg-morph main > section,
+  .has-bg-morph .site-footer {
+    background: transparent;
+  }
+
+  .has-bg-morph[data-tone="light"] .site-header,
+  .has-bg-morph[data-tone="light"] main > section,
+  .has-bg-morph[data-tone="light"] .site-footer {
+    --text-primary: var(--color-olive-900);
+    --border-default: var(--color-neutral-300);
+    --text-link: var(--color-green-500);
+    --text-link-hover: var(--color-green-700);
+    --border-focus: var(--color-green-500);
+    --accent-caramel: var(--color-coffee-600);
+    --accent-caramel-on-green: var(--color-coffee-600);
+  }
+
+  .has-bg-morph[data-tone="dark"] .site-header,
+  .has-bg-morph[data-tone="dark"] main > section,
+  .has-bg-morph[data-tone="dark"] .site-footer {
+    --text-primary: var(--color-neutral-50);
+    --border-default: var(--border-on-dark);
+    --text-link: var(--color-coffee-200);
+    --text-link-hover: var(--color-neutral-50);
+    --border-focus: var(--color-coffee-200);
+    --accent-roast: var(--color-coffee-200);
+  }
+
+  /* these keep their own background, so they keep their own colours */
+  .has-bg-morph .button {
+    --accent-caramel: var(--color-coffee-300);
+  }
+  .has-bg-morph main .visit__map {
+    --text-primary: var(--color-olive-900);
+  }
+
+  .has-bg-morph[data-tone="dark"] .stage {
+    --stage-text: var(--text-on-dark);
+    --stage-accent: var(--color-coffee-200);
+  }
+  .has-bg-morph[data-tone="light"] .stage {
+    --stage-text: var(--color-olive-900);
+    --stage-accent: var(--action-primary);
+  }
 }

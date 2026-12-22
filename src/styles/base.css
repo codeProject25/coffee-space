@@ -18,6 +18,16 @@ img {
   height: auto;
 }
 
+/* Menu links glide to their section; the padding keeps its label below the sticky header */
+html {
+  scroll-padding-top: var(--space-10);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 body {
   background: var(--bg-page);
   color: var(--text-primary);

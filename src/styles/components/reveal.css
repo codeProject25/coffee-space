@@ -1,0 +1,88 @@
+/* Content enters the screen: every element on its own, when it is really visible.
+   Kinds are set by reveal.ts. Only when JS added .has-reveal (desktop + motion allowed). */
+@media (min-width: 64em) and (prefers-reduced-motion: no-preference) {
+  .has-reveal [data-reveal] {
+    --reveal-delay: calc(var(--reveal-order, 0) * 70ms);
+  }
+
+  /* line: the hairline draws, then the label appears */
+  .has-reveal [data-reveal="line"] {
+    position: relative;
+    border-bottom-color: transparent;
+  }
+
+  .has-reveal [data-reveal="line"]::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: -1px;
+    left: 0;
+    height: 1px;
+    background: var(--border-default);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 1200ms var(--ease-reveal);
+  }
+
+  .has-reveal [data-reveal="line"] > * {
+    opacity: 0;
+    transition: opacity 600ms var(--ease-reveal) 200ms;
+  }
+
+  .has-reveal [data-reveal="line"].is-revealed::after {
+    transform: scaleX(1);
+  }
+
+  .has-reveal [data-reveal="line"].is-revealed > * {
+    opacity: 1;
+  }
+
+  /* rise: short move up with a fade */
+  .has-reveal [data-reveal="rise"] {
+    opacity: 0;
+    translate: 0 24px;
+    transition:
+      opacity var(--dur-reveal) var(--ease-reveal) var(--reveal-delay),
+      translate var(--dur-reveal) var(--ease-reveal) var(--reveal-delay);
+  }
+
+  .has-reveal [data-reveal="rise"].is-revealed {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  /* mask: the heading comes up from behind an edge. It moves down by 100% and is cut by 100%,
+     so the edge itself stays still. Negative insets leave room for tails (g, p, y). */
+  .has-reveal [data-reveal="mask"] {
+    clip-path: inset(-20% -5% 100% -5%);
+    translate: 0 100%;
+    transition:
+      clip-path var(--dur-reveal) var(--ease-reveal) var(--reveal-delay),
+      translate var(--dur-reveal) var(--ease-reveal) var(--reveal-delay);
+  }
+
+  .has-reveal [data-reveal="mask"].is-revealed {
+    clip-path: inset(-20% -5% -20% -5%);
+    translate: 0 0;
+  }
+
+  /* photo: opens from the bottom up. It waits with opacity, not clip-path:
+     IntersectionObserver does not see a fully clipped element. */
+  .has-reveal [data-reveal="photo"] {
+    opacity: 0;
+  }
+
+  .has-reveal [data-reveal="photo"].is-revealed {
+    opacity: 1;
+    animation: reveal-photo 1200ms var(--ease-reveal) var(--reveal-delay) backwards;
+  }
+}
+
+@keyframes reveal-photo {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}

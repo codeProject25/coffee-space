@@ -12,7 +12,11 @@ import "./styles/main.css";
 import { initMobileMenu } from "./modules/mobile-menu";
 import { initOfferForm } from "./modules/offer-form";
 import { initStage } from "./modules/stage";
+import { initSectionBg } from "./modules/section-bg";
+import { initReveal } from "./modules/reveal";
 
 initMobileMenu();
 initOfferForm();
 initStage();
+initSectionBg();
+initReveal();

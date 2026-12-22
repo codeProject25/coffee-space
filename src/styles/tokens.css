@@ -99,6 +99,11 @@
   /* ---------- Motion ---------- */
   --ease-stage: cubic-bezier(0.42, 0, 0.58, 1); /* ease-in-out */
   --dur-stage: 800ms;
+  --ease-reveal: cubic-bezier(0.22, 1, 0.36, 1); /* soft ease-out for text reveals */
+  --dur-tone: 600ms; /* section background change */
+  --dur-tone-text: 240ms; /* text colour flips quickly in the middle of it… */
+  --delay-tone-text: 180ms; /* …so it is hard to read only for a blink */
+  --dur-reveal: 900ms;
   --dur-ui: 200ms;
 }
 
@@ -115,6 +120,7 @@
 @media (min-width: 64em) {
   :root {
     --margin: 48px;
+    --header-height: 83px; /* sticky header, so the hero fits the first screen */
     --gutter: 24px;
     --columns: 12;
 

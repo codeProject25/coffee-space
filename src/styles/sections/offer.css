@@ -74,17 +74,19 @@
     grid-column: 1 / -1;
   }
   .offer__title {
-    font-size: var(--fs-h1);
+    font-size: min(var(--fs-h1), 4.45vw); /* smaller on small desktops: room for the cup */
     line-height: var(--lh-h1);
+    width: fit-content; /* the cup measures the free space next to the title */
   }
   .offer__text {
     grid-column: 1 / 7;
   }
   .offer__facts {
     margin-top: var(--space-16);
+    max-width: min(400px, 32vw); /* never reaches the parked cup */
   }
   .offer-form {
-    grid-column: 8 / 13;
+    grid-column: 9 / 13; /* leaves room for the cup in the middle */
     justify-self: end;
     width: 100%;
     max-width: 512px;
