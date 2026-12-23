@@ -42,13 +42,13 @@ Then open http://localhost:5173/coffee-space/.
 
 ## Built with
 
-Designed by me in Figma. Built with Claude as an AI assistant and mentor.
+Designed by [Yana Pastushok](https://yanapastushok.com) in Figma. Built with Claude as an AI assistant and mentor.
 
 ## Credits
 
 **Photos** from [Unsplash](https://unsplash.com/?utm_source=coffee-space&utm_medium=referral):
 
-- [Café interior with a long bar and white tables](https://unsplash.com/photos/6lpikFFzyd4?utm_source=coffee-space&utm_medium=referral) by [Aleksandra Dementeva](https://unsplash.com/@alexphotogram?utm_source=coffee-space&utm_medium=referral)
+- [Café interior with a long bar and white tables](https://unsplash.com/photos/6lpikFFzyd4?utm_source=coffee-space&utm_medium=referral) by [Aleksandra Dementeva](https://unsplash.com/@alexphotogram?utm_source=coffee-space&utm_medium=referral) (edited: furniture recoloured to bottle green)
 - [Black coffee in a white cup with green leaves](https://unsplash.com/photos/yRH0JI2S2KA?utm_source=coffee-space&utm_medium=referral) by [Brigitte Tohm](https://unsplash.com/@brigittetohm?utm_source=coffee-space&utm_medium=referral)
 
 **Coffee stage images** generated with Figma AI. The first two transitions generated with Figma Weave (Kling).
